@@ -1,0 +1,60 @@
+// Typography (docs/theme.md section 2). Scale in rem: display 3, h1 2.25, h2 1.75, h3 1.375.
+
+@mixin typography {
+  body {
+    font-family: var(--sd-font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  .sd-display {
+    font-family: var(--sd-font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    margin: 0 0 var(--sd-space-3);
+  }
+
+  .sd-display {
+    font-size: 3rem;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+
+  small,
+  .sd-small {
+    font-size: 0.875rem;
+  }
+
+  .sd-muted {
+    color: var(--sd-on-surface-variant);
+  }
+
+  // Times, distances and points line up in result tables.
+  .sd-tabular {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  // Scoreboard numbers.
+  .sd-score {
+    font-family: var(--sd-font-display);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+}

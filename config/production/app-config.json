@@ -1,0 +1,7 @@
+{
+  "apiBaseUrl": "https://api.production.sportsday.invalid",
+  "keycloak": {
+    "authority": "https://auth.production.sportsday.invalid/realms/sportsday",
+    "clientId": "sportsday-teacher-app"
+  }
+}

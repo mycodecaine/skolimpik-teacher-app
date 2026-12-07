@@ -1,0 +1,20 @@
+# Build output and dependencies
+dist/
+coverage/
+node_modules/
+.angular/
+playwright-report/
+test-results/
+
+# Native projects (managed by Capacitor / Xcode / Gradle)
+android/
+ios/
+
+# Generated API client (formatted by `npm run api:generate`, never edited by hand)
+src/app/core/api/
+
+# Documentation, agent instructions and local tool settings are hand-formatted
+*.md
+.claude/
+
+package-lock.json

@@ -1,0 +1,23 @@
+// Global styles entry point. See docs/theme.md ("Track Day").
+// src/styles/ is copied from skolimpik-fe; keep the two in step (docs/adr/0006-code-sharing.md).
+@use 'styles/theme';
+@use 'styles/tokens';
+@use 'styles/typography';
+@use 'styles/base';
+
+html {
+  // Follow the phone's light/dark setting.
+  color-scheme: light dark;
+  @include theme.theme;
+  @include tokens.tokens;
+}
+
+@include typography.typography;
+@include base.base;
+
+// App-only: keep content clear of the notch and home indicator (docs/guides/ui.md).
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  overscroll-behavior: none;
+}

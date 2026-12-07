@@ -1,0 +1,7 @@
+{
+  "apiBaseUrl": "https://api.staging.sportsday.invalid",
+  "keycloak": {
+    "authority": "https://auth.staging.sportsday.invalid/realms/sportsday",
+    "clientId": "sportsday-teacher-app"
+  }
+}

@@ -1,0 +1,94 @@
+// Global base styles, accessibility defaults and motif utilities (docs/theme.md 4 and 6).
+
+@mixin base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--sd-surface);
+    color: var(--sd-on-surface);
+  }
+
+  // Visible focus ring: 2px track orange with 2px offset.
+  :focus-visible {
+    outline: var(--sd-focus-ring);
+    outline-offset: 2px;
+  }
+
+  // Lane stripes: thin horizontal track lanes behind heroes, opacity well under 8%.
+  .sd-lane-stripes {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 22px,
+      var(--sd-lane-stripe-colour) 22px,
+      var(--sd-lane-stripe-colour) 24px
+    );
+  }
+
+  // Big-screen mode and other dark-only surfaces.
+  .sd-force-dark {
+    color-scheme: dark;
+  }
+
+  .sd-visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sd-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--sd-content-max-width);
+    margin: 0 auto;
+    padding: var(--sd-space-5) var(--sd-space-4);
+  }
+
+  // Single-column screens (forms, mobile result entry). Pair with a narrow page header
+  // so the header and body share the same left edge.
+  .sd-page--narrow {
+    max-width: var(--sd-content-narrow-width);
+  }
+
+  // Medals: gold, silver and bronze circles for 1st to 3rd (docs/theme.md section 4).
+  // Set `data-medal` on an element with the class; without it the element keeps its own look.
+  .sd-medal[data-medal] {
+    border-radius: 50%;
+    background-color: var(--sd-medal-colour);
+    color: var(--sd-navy-band);
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 18%);
+  }
+
+  .sd-medal[data-medal='gold'] {
+    --sd-medal-colour: var(--sd-gold);
+  }
+
+  .sd-medal[data-medal='silver'] {
+    --sd-medal-colour: var(--sd-silver);
+  }
+
+  .sd-medal[data-medal='bronze'] {
+    --sd-medal-colour: var(--sd-bronze);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

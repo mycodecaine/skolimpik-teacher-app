@@ -33,8 +33,9 @@ skolimpik-teacher/
 │   │   ├── app.config.ts
 │   │   └── app.routes.ts
 │   ├── styles/                   # Copied from skolimpik-fe/src/styles (see docs/guides/ui.md)
-│   ├── testing/                  # Fakes for native wrappers, test builders
-│   └── public/app-config.json
+│   └── testing/                  # Fakes for native wrappers, test builders
+├── public/                       # Static assets (favicon)
+├── config/<env>/app-config.json  # Per-environment config, bundled at build time (config/README.md)
 ├── ios/                          # Capacitor iOS project (committed)
 ├── android/                      # Capacitor Android project (committed)
 ├── capacitor.config.ts

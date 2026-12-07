@@ -1,0 +1,68 @@
+// SportsDay "Track Day" tokens (docs/theme.md section 1).
+// Components use these or `var(--mat-sys-*)`; never hard-coded colours.
+// `light-dark()` follows `color-scheme` (system preference, or forced by `.sd-force-dark`).
+
+@mixin tokens {
+  // Brand palette
+  --sd-navy: light-dark(#0b2545, #8db3e2);
+  --sd-on-navy: light-dark(#ffffff, #0b2545);
+  // Brand navy that stays deep in both schemes (header bands, Keycloak login).
+  --sd-navy-band: #0b2545;
+  --sd-on-navy-band: #ffffff;
+  --sd-track-orange: light-dark(#f26419, #ff8a4c);
+  --sd-on-track-orange: #0b2545;
+  --sd-field-green: light-dark(#2e7d32, #66bb6a);
+
+  // Surfaces and text
+  --sd-surface: light-dark(#f7f9fc, #0e1621);
+  --sd-surface-container: light-dark(#ffffff, #16212f);
+  --sd-on-surface: light-dark(#13202e, #e6edf5);
+  --sd-on-surface-variant: light-dark(#5a6b7d, #9fb0c2);
+  --sd-outline: light-dark(#d5dde6, #2a3a4d);
+
+  // Status
+  --sd-error: light-dark(#c62828, #ef9a9a);
+  --sd-warning: light-dark(#f9a825, #ffd54f);
+  --sd-success: var(--sd-field-green);
+
+  // Medals and records
+  --sd-gold: #d4af37;
+  --sd-silver: #a7a9ac;
+  --sd-bronze: #cd7f32;
+  --sd-record: light-dark(#7b1fa2, #ce93d8);
+  // Fixed deep purple behind record cards: light text passes AA in both schemes.
+  --sd-record-deep: #4a148c;
+  --sd-record-bright: #7b1fa2;
+
+  // Text on data-driven colours (house chips): chosen per colour by WCAG contrast
+  --sd-ink-dark: #000000;
+  --sd-ink-light: #ffffff;
+
+  // Typography
+  --sd-font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --sd-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  // Shape
+  --sd-radius-card: 12px;
+  --sd-radius-pill: 24px;
+  --sd-radius-lane: 8px;
+
+  // Spacing (4px grid)
+  --sd-space-1: 4px;
+  --sd-space-2: 8px;
+  --sd-space-3: 12px;
+  --sd-space-4: 16px;
+  --sd-space-5: 24px;
+  --sd-space-6: 32px;
+  --sd-space-8: 48px;
+
+  // Layout
+  --sd-touch-target: 48px;
+  --sd-content-max-width: 1200px;
+  --sd-form-max-width: 640px;
+  --sd-content-narrow-width: 768px;
+
+  // Motifs
+  --sd-lane-stripe-colour: color-mix(in srgb, var(--sd-on-surface) 7%, transparent);
+  --sd-focus-ring: 2px solid var(--sd-track-orange);
+}

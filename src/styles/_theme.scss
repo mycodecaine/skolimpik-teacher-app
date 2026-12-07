@@ -1,0 +1,43 @@
+// Angular Material 3 theme (docs/theme.md section 3).
+// Palettes generated with:
+//   ng generate @angular/material:theme-color --primary-color="#0B2545"
+//     --tertiary-color="#F26419" --neutral-color="#5A6B7D" --directory=src/styles/ --is-scss
+@use '@angular/material' as mat;
+@use './theme-colors';
+
+@mixin theme {
+  @include mat.theme(
+    (
+      color: (
+        primary: theme-colors.$primary-palette,
+        tertiary: theme-colors.$tertiary-palette,
+      ),
+      typography: (
+        brand-family: 'Barlow Condensed',
+        plain-family: 'Inter',
+      ),
+      density: 0,
+    )
+  );
+
+  // App bar in brand navy.
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--sd-navy),
+      container-text-color: var(--sd-on-navy),
+    )
+  );
+
+  // Flat cards with a subtle border instead of heavy shadows.
+  @include mat.card-overrides(
+    (
+      elevated-container-elevation: none,
+      // Cards sit on the same white surface as tables and the page header band.
+      elevated-container-color: var(--sd-surface-container),
+      outlined-container-color: var(--sd-surface-container),
+      elevated-container-shape: var(--sd-radius-card),
+      outlined-container-shape: var(--sd-radius-card),
+      outlined-outline-color: var(--sd-outline),
+    )
+  );
+}
