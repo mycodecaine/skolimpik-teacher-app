@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Angular / build output
+dist/
+www/
+.angular/
+out-tsc/
+coverage/
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/app/release/
+*.keystore
+*.jks
+android/app/google-services.json
+
+# iOS
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+ios/App/App/public/
+*.xcuserstate
+xcuserdata/
+ios/App/GoogleService-Info.plist
+*.mobileprovision
+*.p12
+
+# Env / secrets / local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
