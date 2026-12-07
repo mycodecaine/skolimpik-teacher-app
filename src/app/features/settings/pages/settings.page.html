@@ -1,0 +1,28 @@
+<h1 i18n="@@settings.heading">Settings</h1>
+
+@if (identity(); as user) {
+  <section class="sd-settings__section" aria-labelledby="sd-settings-account">
+    <h2 id="sd-settings-account" i18n="@@settings.account">Account</h2>
+    <dl class="sd-settings__list">
+      <dt i18n="@@settings.name">Name</dt>
+      <dd>{{ user.displayName }}</dd>
+      @if (user.email) {
+        <dt i18n="@@settings.email">Email</dt>
+        <dd>{{ user.email }}</dd>
+      }
+      <dt i18n="@@settings.role">Role</dt>
+      <dd>{{ roleLabel() }}</dd>
+    </dl>
+  </section>
+}
+
+<button
+  mat-stroked-button
+  type="button"
+  class="sd-settings__sign-out"
+  [disabled]="signingOut()"
+  (click)="signOut()"
+  i18n="@@action.signOut"
+>
+  Sign out
+</button>

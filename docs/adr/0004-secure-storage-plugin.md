@@ -1,7 +1,16 @@
 # ADR 0004: Secure storage plugin for tokens
 
-- Status: Proposed (plugin version to confirm at install time)
+- Status: Proposed (revised 2026-12-08: switched to the fallback plugin, see "Revision")
 - Date: 2026-12-07
+
+## Revision (2026-12-08)
+
+The install-time check failed for `@aparajita/capacitor-secure-storage`: its latest release (8.0.1, Sep 2026) depends on `@capacitor/core` ^8, and this app is on Capacitor 9. As this ADR says, we use the fallback **`capacitor-secure-storage-plugin@0.15.0`** instead (MIT, released 2026-12-01, peer `@capacitor/core >=9`). What its docs state:
+
+- iOS: Keychain generic passwords (service `cap_sec`), not synced to iCloud, readable only after first unlock. **Keychain items survive an uninstall**, so the app clears secure storage on the first launch after install (install marker in Preferences; see `docs/plans/ta-1-sign-in.md` section 5).
+- Android: encrypted with an AndroidKeyStore key, ciphertext in the `cap_sec.xml` SharedPreferences. Auto Backup would copy the ciphertext but not the key, so restored values can't be decrypted. We set `android:allowBackup="false"`.
+
+The sections below still describe the original choice and are kept for history.
 
 ## Context
 

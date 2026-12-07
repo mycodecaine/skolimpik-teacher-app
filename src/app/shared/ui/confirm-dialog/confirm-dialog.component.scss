@@ -1,0 +1,19 @@
+.sd-confirm-dialog__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sd-space-2);
+}
+
+.sd-confirm-dialog__icon--destructive {
+  color: var(--sd-error);
+}
+
+.sd-confirm-dialog__message {
+  max-width: 48ch;
+  margin: 0;
+}
+
+.sd-confirm-dialog__confirm--destructive {
+  --mat-button-filled-container-color: var(--sd-error);
+  --mat-button-filled-label-text-color: var(--sd-surface-container);
+}

@@ -1,0 +1,58 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.sd-shell__bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.sd-shell__spacer {
+  flex: 1;
+}
+
+.sd-shell__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: var(--mat-sys-label-large);
+}
+
+.sd-shell__content {
+  flex: 1;
+  padding: 16px;
+}
+
+.sd-shell__nav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  background: var(--mat-sys-surface-container);
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+.sd-shell__nav-link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-medium);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: -4px;
+  }
+}
+
+.sd-shell__nav-link--active {
+  color: var(--mat-sys-primary);
+  font-weight: 600;
+}

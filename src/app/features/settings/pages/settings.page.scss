@@ -1,0 +1,24 @@
+.sd-settings__section {
+  margin-bottom: 24px;
+}
+
+.sd-settings__list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  margin: 0;
+
+  dt {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.sd-settings__sign-out {
+  min-height: 48px;
+  width: 100%;
+}

@@ -1,0 +1,35 @@
+<mat-toolbar class="sd-shell__bar">
+  <span class="sd-shell__title" i18n="@@shell.title">SportsDay</span>
+  <span class="sd-shell__spacer"></span>
+  <span class="sd-shell__status" aria-live="polite">
+    @if (offline()) {
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <span i18n="@@shell.offline">Offline</span>
+    }
+  </span>
+</mat-toolbar>
+
+<main class="sd-shell__content">
+  <router-outlet />
+</main>
+
+<nav class="sd-shell__nav" i18n-aria-label="@@shell.navLabel" aria-label="Main">
+  <a
+    class="sd-shell__nav-link"
+    [routerLink]="['/', paths.myEvents]"
+    routerLinkActive="sd-shell__nav-link--active"
+    ariaCurrentWhenActive="page"
+  >
+    <mat-icon aria-hidden="true">directions_run</mat-icon>
+    <span i18n="@@shell.nav.myEvents">My events</span>
+  </a>
+  <a
+    class="sd-shell__nav-link"
+    [routerLink]="['/', paths.settings]"
+    routerLinkActive="sd-shell__nav-link--active"
+    ariaCurrentWhenActive="page"
+  >
+    <mat-icon aria-hidden="true">settings</mat-icon>
+    <span i18n="@@shell.nav.settings">Settings</span>
+  </a>
+</nav>

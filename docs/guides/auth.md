@@ -10,12 +10,14 @@ Read before touching `core/auth`, `core/http` interceptors, guards, or sign-out.
 1. `oidcSecurityService.authorize(undefined, { urlHandler: (url) => browser.open(url) })`.
 2. Keycloak redirects to the app's redirect URI (custom scheme `<bundle-id>:/callback`, or an Android App Link / iOS Universal Link once those are set up).
 3. `App.addListener('appUrlOpen')` receives it → `checkAuth(url)` → close the browser → navigate.
-4. Logout works the same way through `logoff` with a `urlHandler`, and then wipes local data (see `offline-sync.md`).
+4. Sign-out has no browser round-trip: revoke the refresh token (best effort, works offline), wipe local data (see `offline-sync.md`), and set `prompt=login` for the next sign-in so another teacher on the same phone gets the login form.
 
 ## Client & tokens
 
 - Keycloak client: **`sportsday-teacher-app`** (public, PKCE S256, scopes `openid profile email offline_access`). Do not reuse `sportsday-web`. Redirect URIs and web origins are listed in `docs/teacher-app-requirements.md`.
-- The refresh token lives only in secure storage (Keychain / Keystore). Access tokens stay in memory. `angular-auth-oidc-client` storage is synchronous, so implement `AbstractSecurityStorage` with an in-memory cache that is loaded from secure storage **before** `checkAuth` runs at startup (APP_INITIALIZER). Never put tokens in SQLite, Preferences, `localStorage`, URLs, logs or crash reports.
+- The refresh token lives only in secure storage (Keychain / Keystore). Access tokens stay in memory. Never put tokens in SQLite, Preferences, `localStorage`, URLs, logs or crash reports.
+- `angular-auth-oidc-client` does sign-in only. **Refresh and revoke go through `core/auth/token-client.ts`**, never the library (it deletes the session on a Keycloak 5xx; see ADR 0002 revision). Its storage (`oidc-flow-storage.ts`) persists only the PKCE/state flow keys, loaded in the app initializer before any callback.
+- Startup never waits for the network: a stored session opens as `signedInOffline`, then refreshes in the background. Only `invalid_grant` means expired.
 - The auth interceptor adds `Authorization: Bearer` only for the configured `apiBaseUrl`. Never for Keycloak, YouTube or any other origin. The SignalR hub is anonymous: no token.
 
 ## Roles & access

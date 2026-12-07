@@ -43,7 +43,7 @@ const rule = {
     message: 'Components never call HttpClient directly; go through a data/ store.',
   },
   noCapacitorOutsideNative: {
-    regex: '^@capacitor(-community)?/',
+    regex: '^(@capacitor(-community)?/|capacitor-)',
     message: 'Capacitor plugins are only used through the core/native/* wrappers.',
   },
   noTestingInApp: {

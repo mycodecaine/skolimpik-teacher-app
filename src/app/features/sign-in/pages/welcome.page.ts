@@ -1,27 +1,24 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { AuthService } from '@core/auth/auth.service';
 
-/**
- * Welcome screen (TA-1). The "Sign in" button that opens Keycloak in the system browser
- * is added with the auth work; see docs/guides/auth.md.
- */
+/** Welcome screen (TA-1.1, TA-1.5): one button that opens Keycloak. No login form. */
 @Component({
   selector: 'sd-welcome-page',
-  template: `
-    <main class="welcome">
-      <h1 i18n="@@signIn.heading">SportsDay Teacher</h1>
-      <p i18n="@@signIn.tagline">See your events and enter results at the track.</p>
-    </main>
-  `,
-  styles: `
-    .welcome {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 100dvh;
-      padding: 24px;
-      gap: 8px;
-    }
-  `,
+  imports: [MatButtonModule, MatIconModule],
+  templateUrl: './welcome.page.html',
+  styleUrl: './welcome.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WelcomePage {}
+export class WelcomePage {
+  private readonly auth = inject(AuthService);
+
+  protected readonly signingIn = this.auth.signingIn;
+  protected readonly error = this.auth.signInError;
+  protected readonly expired = computed(() => this.auth.status() === 'expired');
+
+  protected signIn(): void {
+    void this.auth.signIn();
+  }
+}

@@ -46,6 +46,18 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<!-- Keycloak sign-in/out redirect (ADR 0002). Must match NativeRedirects in oidc.config.ts. -->
+			<key>CFBundleURLName</key>
+			<string>my.codecaine.sportsday.teacher.auth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>my.codecaine.sportsday.teacher</string>
+			</array>
+		</dict>
+	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 </dict>

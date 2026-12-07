@@ -3,6 +3,20 @@
 - Status: Proposed
 - Date: 2026-12-07
 
+## Revision (2026-12-08): we refresh and revoke tokens ourselves
+
+Reading `angular-auth-oidc-client` 22.0.2 showed two problems with letting it refresh tokens:
+- It retries network errors forever (only the outer timeout stops it) and wraps every other refresh error in a plain `Error`, so `invalid_grant` (session over) can't be told apart from a Keycloak 5xx.
+- On any non-network refresh error, **including a 5xx**, it deletes the stored session. A Keycloak outage on Sports Day morning would sign every teacher out.
+
+So the library does **sign-in only** (authorize with PKCE, code exchange). Our `core/auth/token-client.ts` does refresh and revocation against Keycloak's endpoints, classifying errors as *expired* (400/401 `invalid_grant`) or *transient* (offline, timeout, 429, 5xx). Point 5 below changes accordingly:
+- The library's storage (`core/auth/oidc-flow-storage.ts`) persists only the sign-in flow state (PKCE verifier, state, discovery), so a sign-in survives the OS killing the app. **No tokens.**
+- After sign-in, `AuthService` keeps the access token in memory and the refresh token plus an identity snapshot (`sub`, school, roles, the teacher's own name/email) in secure storage, then clears the library's copy.
+- With a stored session and no signal at launch, the app opens "signed in offline" instead of signing the teacher out.
+- Sign-out revokes the refresh token without a browser round-trip and sets `prompt=login` for the next sign-in.
+
+The text below is the original decision, kept for history.
+
 ## Context
 
 Keycloak owns identity for SportsDay Cloud (realm `sportsday`), including email/password and "Sign in with Google". The web app uses Authorization Code + PKCE through `angular-auth-oidc-client` with the `sportsday-web` client.

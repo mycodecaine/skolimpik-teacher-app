@@ -1,0 +1,50 @@
+<main class="sd-welcome">
+  <div class="sd-welcome__intro">
+    <h1 class="sd-welcome__title" i18n="@@signIn.heading">SportsDay Teacher</h1>
+    <p i18n="@@signIn.tagline">See your events and enter results at the track.</p>
+  </div>
+
+  <div class="sd-welcome__messages" aria-live="polite">
+    @if (expired()) {
+      <p class="sd-welcome__notice" role="status">
+        <mat-icon aria-hidden="true">schedule</mat-icon>
+        <span i18n="@@signIn.expired"
+          >Your session has expired. Sign in again to send your results.</span
+        >
+      </p>
+    }
+    @switch (error()) {
+      @case ('offline') {
+        <p class="sd-welcome__notice sd-welcome__notice--error" role="alert">
+          <mat-icon aria-hidden="true">cloud_off</mat-icon>
+          <span i18n="@@signIn.offline">You're offline. Connect to the internet to sign in.</span>
+        </p>
+      }
+      @case ('failed') {
+        <p class="sd-welcome__notice sd-welcome__notice--error" role="alert">
+          <mat-icon aria-hidden="true">error</mat-icon>
+          <span i18n="@@signIn.failed">Sign-in didn't finish. Please try again.</span>
+        </p>
+      }
+    }
+  </div>
+
+  <div class="sd-welcome__actions">
+    <button
+      mat-flat-button
+      type="button"
+      class="sd-welcome__button"
+      [disabled]="signingIn()"
+      (click)="signIn()"
+    >
+      @if (signingIn()) {
+        <span i18n="@@signIn.opening">Opening sign-in…</span>
+      } @else {
+        <span i18n="@@signIn.button">Sign in</span>
+      }
+    </button>
+    <p class="sd-welcome__help" i18n="@@signIn.help">
+      Forgot your password? Tap Sign in, then "Forgot password".
+    </p>
+  </div>
+</main>
